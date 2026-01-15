@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  /* Primary Brand Colors */
+  --primary: #f8ae0f;
+  --primary-hover: #e9a00e;
+  --secondary: #f58b16;
+  --secondary-hover: #e07d12;
+  
+  /* Neutral Colors */
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #555555;
+  --muted-light: #bbbbbb;
+  --border: #dddddd;
+  --border-light: #f1f2f3;
+  
+  /* Text Colors */
+  --text-primary: #000000;
+  --text-secondary: #555555;
+  --text-muted: #666666;
+  --text-white: #ffffff;
+  
+  /* Shadow */
+  --shadow-soft: 0 10px 60px rgba(0, 0, 0, 0.09);
+  --shadow-card: 0 0 10px 0 rgba(255, 255, 255, 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: "Inter", Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Navigation dropdown animation */
+.nav-dropdown {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.nav-item:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Button hover effects */
+.btn-primary {
+  background: var(--secondary);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--secondary-hover);
+  transform: translateY(-2px);
+}
+
+/* Hero slider animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-slide {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Social icon hover */
+.social-icon {
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
